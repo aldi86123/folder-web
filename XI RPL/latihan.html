@@ -1,0 +1,98 @@
+<!DODCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+<title> Biodata Siswa XI RPL </title>
+<style>
+/* CSS: Mengatur tampilan */
+body{
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, serif;
+background-color: #f0f2f5;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+margin: 0;
+}
+.card{
+background: Silver;
+padding: 20px;
+border-radius: 15px;
+box-shadow: 0 10px 25px
+rgba(0,0,0,0.1);
+width: 350px;
+text-align: center;
+}
+.profile-img{
+width: 120px;
+height: 120px;
+border-radius: 50%;
+object-fit: cover;
+border: 4px solid #00ffff;
+}
+h2{ margin: 10px 0 5px; color: #333; }
+p{ color: #666; margin: 5px 0; }
+.info-table {
+width: 100%;
+margin-top: 15px;
+text align: left;
+border-collapse: collapse;
+}
+
+.info-table td {
+		padding: 8px;
+		border-bottom: 1px solid #ff7f50;
+
+.btn-salam {
+margin-top: 20px;
+padding: 10px 20px;
+background-color: #007bf7;
+color: blue;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+transition: 0.3s;
+}
+
+.btn-salam:hover { background-color:#0056b3; }
+</style>
+</head>
+<body>
+
+<div class="card">
+<img src="C:\Users\desweb01\Documents\XI RPL\Gambar\1.jpeg" alt"Foto Siswa" Class="Profile-img"/>
+
+
+<h2 id="nama">Aldiansyah akbar</h2>
+<p><strong>Kelas: </strong> XI RPL</p>
+
+<table class="info-table">
+<tr>
+<td><strong>Nis:</strong> </td>
+<td>12345678</td>
+</tr>
+<tr>
+<td><strong>Keahlian:</strong></td>
+<td> Web Development</td>
+</tr>
+<tr>
+<td><strong>Hobi:</strong></td>
+<td>Coding & Gaming </td>
+</tr>
+</table>
+
+<button class="btn-salam" onclick="tampilkanPesan()">Klik Salam 	</buttton>
+</div>
+
+<script>
+// JavaScript: Menambahkan interaksi
+function tampilkanPesan() {
+const nama = document.getElementById('nama').innerText;
+alert("Hallo! salam kenal dari " +nama+ " (XI RPL). Semangat ngoding!");
+}
+</script>
+
+</body>
+</html>

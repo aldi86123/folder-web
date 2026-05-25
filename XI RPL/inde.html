@@ -1,0 +1,125 @@
+<!DODCTYPE html>
+<html lang="id">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title> Input Biodata XI RPL </title>
+	<style>
+	body {
+	font-family: 'Segoe UI', sans-serif;
+	background-color: #e9ecef;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 100vh;
+	margin: 0;
+	gap: 20px;
+	flex-wrap: wrap; /*Agar responsif di HP*/
+	}
+	
+	/* Styling Form */
+	.form-container {
+	background: white;
+	padding: 25px;
+	border-radius: 12px;
+	box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+	width: 300px;
+	}
+	
+	.from-group {margin-bottom: 15px;}
+	label { display: block; margin-bottom: 5px; font-weight: bold; }
+	input {
+	width: 100%;
+	padding: 9px;
+	box-sizing: border-box;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	}
+	
+	/*Styling Kartu */
+	.card {
+	background: #fff;
+	padding: 20px;
+	border-radius: 15px;
+	box-shadow: 0px 10px 25px rgba(0,0,0,0.1);
+	width: 320px;
+	text-align: center;
+	border-top: 8px solid #007bff;
+	}
+	
+	.profile-img {
+	width: 100px;
+	height: 100px
+	border-radius: 50%;
+	background: #eee;
+	margin-bottom: 10px;
+	}
+	
+	.btn-update {
+	width: 100%;
+	padding: 10px:
+	background-color: #28a745;
+	color: white;
+	border: none;
+	border-radius: 5px;
+	cursor: pointer;
+	}
+	
+	.btn-update:hover { background-color: #218838; }
+	</style>
+	</head>
+	<body>
+	
+		<div class="form-container">
+		<h3> input data</h3>
+		<div class="form-group">
+		<label>Nama Lengkap</label>
+		<input type="text" id="inputNama" placeholder="Masukkan nama...">
+		</div>
+		
+		<div class="form-group">
+		<label>NIS</label>
+		<input type="number" id="inputNis" placeholder="Masukkan Nis...">
+		</div>
+		
+		<div class="form-group">
+		<label>Hobi</label>
+		<input type="text" id="inputHobi" placeholder="Masukkan Hobi...">
+		</div>
+		
+		<button class="btn-update" onclick="updateBiodata()">Update Kartu</button>
+		</div>
+		
+		<div class="card">
+			<img src"C:\Users\desweb01\Documents\XI RPL\Gambar\1.jpeg" alt="porfils" class="profile-img">
+			<h2 id="displayNama">Nama Siswa </h2>
+			<p><b>Kelas: </b> XI RPL</P>
+			<hr>
+			<p><b>NIS</B> <span id="displayNis">-</p>
+			<p><b>Hobi</B> <span id="displayHobi">-</p>
+			</div>
+			
+			<script>
+				function updateBiodata() {
+				//1. Ambil nilai dari input form
+				const nama = document.getElementById('inputNama').value;
+				const nis = document.getElementById('inputNis').value;
+				const hobi = document.getElementById('inputHobi').value;
+				
+				//2. Validasi sederhana (jangan kosong)
+				if (nama === "" || nis === "") {
+				alert ("Nama dan NIS tidak boleh kosong ya!");
+				return;
+				}
+				
+				//3. Masukkan nilai ke dalam elemen kartu
+				document.getElementById('displayNama').innertext = nama;
+				document.getElementById('displayNis').innertext = nis;
+				document.getElementById('displayHobi').innertext = hobi;
+				
+				//4.Bonus Gnati foto profil secara acak berdasarakan nama
+				const profilImg = document.querySelector('.profile-img');
+				profilImg.src = '1.jpeg';
+				}
+				</script>
+				</body>
+				</html>

@@ -1,0 +1,56 @@
+// Dapatkan referensi elemen DOM yang dibutuhkan 
+const inputTugas = document.getElementBYId('inputTugas');
+const tobolTambah = document.getElementById('tombolTambah');
+const daftarTugas = document.getElementBYid('dafyarTugas');
+
+// Fungsih utama untuk menambahkan tugas 
+function tambahTuga() {
+	// 1. INPUT. Ambil nilai yang di ketik pengguna 
+	const teksTugas = inputTugas.value.trim(); // .trim() menghapus spasi diawal/akhir
+
+	// Validasi: Pastikan inpuit tidak kosong
+	if (teksTugas == "") {
+	alert("Silahkan masukkan tugas!");
+	return;
+
+    }
+
+    // 2.PROCESS (membuat elemmen baru)
+
+    // Buat elemen list item (<li>) baru 
+    const listItem = document.createElement('li');
+    // Set konten teks di dalam <li>
+    listItem.textContent = teksTugas;
+
+    // Buat tombol hapus
+    const tombolHapus = document.createElement('button');
+    tombolHapus.textContent = 'hapus';
+    tombolHapus.classList.add('tombol-hapus'); // Tambahkam class CSS
+
+    // Hubungkan tombol hapus dengan fungsi untukmenghapus tugas 
+    tombolHapus.onclick = function() {
+       // Hapus element parent-nya (yaitu elemen <li> itu sendiri)
+       daftarTugas.removeChild(listItem);
+};
+    // Gabungkan tombol hapus ke dalam <li>
+    listItem.appendChild(tombolHapus);
+
+
+    // 3. OUTPUT (menampilankan ke daftar)
+    // Masukkan <li> yang sudah lengkap ke dalam <ul> (daftarTugas)
+    daftarTugas.appendChild(tombolHapus);
+
+    // Kosongkan kembali input setelah tugas ditambahkan 
+    inputTugas.value = '';
+}
+
+// Hubungkan tombol "Tambah" dengan fungsi tambahTugas saat diklik
+tombolTambah.onclikc = tambahTugas;
+
+// Tambahan: Memungkinlkan penambahan tugas dengan menekan tombol Enter
+inputTugas.addEventlistener('keypress', function(event) {
+	// cek apakah tombol yang ditekan adalah 'Enter' (keyCode 13)
+	if (event.key === 'Enter') {
+	    tambahTugas();
+    }
+});
